@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal,inject } from '@angular/core';
+import { RouterOutlet,Router, ActivatedRoute} from '@angular/router';
 import { Navbar } from './shared/components/navbar/navbar';
 import { Footer } from './shared/components/footer/footer';
 
@@ -11,4 +11,5 @@ import { Footer } from './shared/components/footer/footer';
 })
 export class App {
   protected readonly title = signal('Serviceyetu');
+  showNavbar = true
 }

@@ -1,0 +1,199 @@
+<section class="min-h-screen bg-base-100 flex items-center justify-center p-6">
+
+    <div class="w-full max-w-6xl bg-base-100 shadow-2xl rounded-3xl overflow-hidden grid lg:grid-cols-2">
+
+        <!-- LEFT SIDE -->
+        <div class="bg-neutral text-neutral-content p-12 flex flex-col justify-center">
+
+            <div class="mb-8">
+                <h1 class="text-5xl font-extrabold">
+                    Yetu
+                </h1>
+
+                <p class="mt-4 text-lg opacity-80">
+                    Build your online marketplace in minutes.
+                    Sell anywhere. Grow without limits.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+
+                <div class="flex gap-4 items-start">
+                    <div class="text-success text-2xl">✓</div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Enterprise Security
+                        </h3>
+
+                        <p class="text-sm opacity-70">
+                            Your data is encrypted and protected with modern security standards.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-start">
+                    <div class="text-success text-2xl">✓</div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Automatic Backups
+                        </h3>
+
+                        <p class="text-sm opacity-70">
+                            Never lose your products or customer information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-start">
+                    <div class="text-success text-2xl">✓</div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Trusted Payments
+                        </h3>
+
+                        <p class="text-sm opacity-70">
+                            Secure transactions for you and your customers.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="flex items-center justify-center p-12">
+
+            <form [formGroup]="form" (ngSubmit)="submit()" class="w-full max-w-md">
+
+                <h2 class="text-3xl font-bold">
+                    Create Account
+                </h2>
+
+                <p class="text-base-content/60 mb-8">
+                    Start your online business with Yetu.
+                </p>
+
+                <div class="grid  gap-4">
+
+                    <div>
+                        <label class="label">
+                            <span class="label-text">First Name</span>
+                        </label>
+
+                        <input
+                            formControlName="name"
+                            type="text"
+                            placeholder="John"
+                            class="input input-bordered w-full" />
+                            
+                           @if(form.get('name')?.touched && form.get('name')?.invalid){
+                            <span class="text-error">
+                                Please enter your name.
+                            </span>
+         }
+                    </div>
+
+
+                </div>
+
+                <label class="label mt-3">
+                    <span class="label-text">
+                        Email
+                    </span>
+                </label>
+
+                <input
+                    formControlName="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    class="input input-bordered w-full" />
+
+                     @if(form.get('email')?.touched && form.get('email')?.invalid){
+                            <span class="text-error">Please enter a valid email.</span><br>
+         }
+
+                <label class="label mt-3">
+                    <span class="label-text">
+                        Password
+                    </span>
+                </label>
+
+                <input
+                    formControlName="password"
+                    type="password"
+                    placeholder="••••••••"
+                    class="input input-bordered w-full" />
+
+                 @if(form.get('password')?.errors?.['required']
+                     && form.get('password')?.touched){
+                     <span class="text-error">
+                             Password is required.
+                    </span><br>
+                     @if(form.get('Password')?.errors?.['minlength']){
+                        <span class="text-error">
+                            Password must contain at least 8 characters.
+                        </span> 
+
+     }@else if (form.get('Password')?.errors?.['pattern']) {
+        <span class="text-error">
+
+Password must contain:
+
+<ul class="list-disc ml-5 mt-1">
+    <li>8 characters minimum</li>
+    <li>One uppercase letter</li>
+    <li>One lowercase letter</li>
+    <li>One number</li>
+    <li>One special character</li>
+</ul>
+
+</span> <br>
+    }
+}  
+
+                <label class="label mt-3">
+                    <span class="label-text">
+                        Confirm Password
+                    </span>
+                </label>
+
+                <input
+                    formControlName="password_confirmation"
+                    type="password"
+                    placeholder="••••••••"
+                    class="input input-bordered w-full" />
+
+                     @if(form.errors?.['passwordMismatch']
+                     && form.get('confrimedPassword')?.touched){
+                    <span class="text-error">
+                        Passwords do not match.
+                    </span><br>
+
+    }
+
+                <button type="submit" class="btn btn-primary w-full mt-8 rounded-xl cursor-pointer">
+                    Create Account
+                </button>
+
+                <p class="text-center mt-6 text-sm">
+
+                    Already have an account?
+
+                    <a class="link link-primary" routerLink="Auth/login">
+                        Login
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

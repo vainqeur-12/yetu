@@ -1,0 +1,25 @@
+<div [formGroup]="form()">
+
+    <input formControlName="raison_sociale">
+
+    <input formControlName="slug">
+
+    <input formControlName="email">
+
+    <input formControlName="telephone">
+
+    <div formGroupName="configuration">
+        <input formControlName="street">
+        <input formControlName="city">
+        <input formControlName="state">
+        <input formControlName="zip">
+    </div>
+
+    <div formGroupName="data">
+        <input formControlName="street">
+        <input formControlName="city">
+        <input formControlName="state">
+        <input formControlName="zip">
+    </div>
+
+</div>

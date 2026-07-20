@@ -1,0 +1,154 @@
+<section class="min-h-screen bg-base-100 flex items-center justify-center p-6">
+
+    <div class="w-full max-w-6xl bg-base-100 shadow-2xl rounded-3xl overflow-hidden grid lg:grid-cols-2">
+
+        <!-- LEFT SIDE -->
+        <div class="bg-neutral text-neutral-content p-12 flex flex-col justify-center">
+
+            <div class="mb-10">
+                <h1 class="text-5xl font-extrabold">
+                    Yetu
+                </h1>
+
+                <p class="mt-5 text-lg opacity-80 leading-relaxed">
+                    Welcome back! Access your dashboard and continue growing your online marketplace with confidence.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+
+                <div class="flex items-start gap-4">
+                    <div class="text-success text-2xl">🔒</div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Secure Authentication
+                        </h3>
+
+                        <p class="text-sm opacity-70">
+                            Your account is protected with encrypted login and secure sessions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="text-success text-2xl">☁️</div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Cloud Infrastructure
+                        </h3>
+
+                        <p class="text-sm opacity-70">
+                            Reliable performance with automatic backups and 99.9% uptime.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="text-success text-2xl">🛡️</div>
+
+                    <div>
+                        <h3 class="font-semibold">
+                            Trusted by Businesses
+                        </h3>
+
+                        <p class="text-sm opacity-70">
+                            Manage your products, orders, and customers from one secure platform.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="flex items-center justify-center p-12">
+
+            <form [formGroup]="form" (ngSubmit)="submit()" class="w-full max-w-md">
+
+                <h2 class="text-3xl font-bold">
+                    Welcome Back 👋
+                </h2>
+
+                <p class="text-base-content/60 mt-2 mb-8">
+                    Sign in to your Yetu account.
+                </p>
+
+                <!-- Email -->
+                <label class="label">
+                    <span class="label-text">Email Address</span>
+                </label>
+
+                <input
+                    formControlName="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    class="input input-bordered w-full" />
+
+                <!-- Password -->
+                <label class="label mt-5">
+                    <span class="label-text">Password</span>
+                </label>
+
+                <input
+                    formControlName="password"
+                    type="password"
+                    placeholder="••••••••"
+                    class="input input-bordered w-full" />
+
+                <!-- Forgot Password -->
+                <div class="flex justify-end mt-2">
+                    <a href="#" class="link link-primary text-sm">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn btn-primary w-full mt-8 rounded-xl">
+                    Sign In
+                </button>
+
+                <!-- Divider -->
+                <div class="divider my-8">
+                    OR
+                </div>
+
+                <!-- Google Login -->
+                <button
+                    type="button"
+                    class="btn btn-outline w-full">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 48 48">
+                        <path fill="#FFC107"
+                            d="M43.611 20.083H42V20H24v8h11.303C33.659 32.657 29.262 36 24 36c-6.627
+                            0-12-5.373-12-12s5.373-12 12-12c3.059 0
+                            5.842 1.154 7.961 3.039l5.657-5.657C34.046
+                            6.053 29.27 4 24 4 12.955 4 4 12.955
+                            4 24s8.955 20 20 20 20-8.955
+                            20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                    </svg>
+
+                    Continue with Google
+
+                </button>
+
+                <p class="text-center mt-8 text-sm">
+
+                    Don't have an account?
+
+                    <a href="#" class="link link-primary">
+                        Create one
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

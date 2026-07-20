@@ -1,0 +1,60 @@
+<div class="w-full">
+
+  <!-- Progress -->
+  <ul class="steps w-full mb-8">
+    @for (step of steps(); track step.titre; let i = $index) {
+      <li
+        class="step"
+        [class.step-primary]="i <= currentStep()">
+
+        {{ step.titre }}
+
+      </li>
+    }
+  </ul>
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-6">
+
+    <div>
+      <h2 class="text-2xl font-bold">
+        {{ steps()[currentStep()].titre }}
+      </h2>
+
+      <p class="text-gray-500">
+        Step {{ currentStep() + 1 }}
+        of
+        {{ steps().length }}
+      </p>
+    </div>
+
+    <progress
+      class="progress progress-primary w-48"
+      [value]="currentStep() + 1"
+      [max]="steps().length">
+    </progress>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex justify-between mt-10">
+
+    <button
+      class="btn btn-outline"
+      (click)="onPrevious()"
+      [disabled]="isFirstStep()">
+
+      Previous
+
+    </button>
+
+    <button
+      class="btn btn-primary"
+      (click)="onNext()">
+
+      {{ isLastStep() ? 'Review' : 'Next' }}
+
+    </button>
+  </div>
+</div>
+
